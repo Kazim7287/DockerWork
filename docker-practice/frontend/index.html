@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Docker App</title>
+</head>
+<body>
+  <h1>🚀 Docker Frontend</h1>
+
+  <button onclick="getMessage()">Get Message</button>
+  <button onclick="getUsers()">Get Users</button>
+  <button onclick="getUserById()">Get User ID 1</button>
+  <button onclick="addUser()">Add User</button>
+
+  <p id="output"></p>
+
+  <script>
+    async function getMessage() {
+      // If no root endpoint exists, show a message
+      output({ message: "API is ready! Use Get Users or Add User buttons" });
+      
+      // Optional: Try to fetch from a different endpoint
+      // const res = await fetch('/api/status');
+      // const data = await res.json();
+      // output(data);
+    }
+
+    async function getUsers() {
+      const res = await fetch('/api/users');
+      const data = await res.json();
+      output(data);
+    }
+
+    async function getUserById() {
+      // Since you don't have a /users/:id endpoint, show all users
+      const res = await fetch('/api/users');
+      const users = await res.json();
+      
+      // Show the first user if exists
+      if (users && users.length > 0) {
+        output(users[0]);
+      } else {
+        output({ message: "No users found. Try adding one first!" });
+      }
+    }
+
+    async function addUser() {
+      const res = await fetch('/api/users', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: "Kazim" })
+      });
+
+      const data = await res.json();
+      output(data);
+    }
+
+    function output(data) {
+      document.getElementById('output').innerText =
+        JSON.stringify(data, null, 2);
+    }
+  </script>
+</body>
+</html>1
